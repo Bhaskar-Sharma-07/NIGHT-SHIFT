@@ -1,0 +1,32 @@
+mode: "safe"
+max_jobs_per_cycle: 3
+max_llm_budget_usd: 2.0
+min_confidence: 0.75
+allowed_paths:
+  - "src/"
+  - "docs/"
+  - "README.md"
+allowed_commands:
+  - "pytest"
+  - "npm test"
+  - "pip list --outdated"
+  - "git diff"
+  - "git status"
+enabled_tasks:
+  issue_triage:
+    enabled: true
+    auto_apply_labels: true
+  docs_sync:
+    enabled: true
+  dep_updater:
+    enabled: false
+    allow_major_bumps: false
+    require_tests_pass: true
+  flaky_test_fixer:
+    enabled: false
+    rerun_count: 3
+  custom_task:
+    enabled: false
+    instruction: ""
+    allowed_paths:
+      - "src/"
