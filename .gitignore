@@ -6,3 +6,6 @@ venv/
 logs/
 .pytest_cache/
 .coverage
+
+.nightshift_state.json
+*.tmp
