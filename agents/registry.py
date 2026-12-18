@@ -10,6 +10,9 @@ _PLUGIN_MAP: Dict[str, str] = {
     "dep_updater": "agents.plugins.dep_updater.DepUpdaterPlugin",
     "flaky_test_fixer": "agents.plugins.flaky_test_fixer.FlakyTestFixerPlugin",
     "custom_task": "agents.plugins.custom_task.CustomTaskPlugin",
+    "security_sentinel": "agents.plugins.security_sentinel.SecuritySentinelPlugin",
+    "bug_hunter": "agents.plugins.bug_hunter.BugHunterPlugin",
+    "code_quality_engineer": "agents.plugins.code_quality_engineer.CodeQualityEngineerPlugin",
 }
 
 

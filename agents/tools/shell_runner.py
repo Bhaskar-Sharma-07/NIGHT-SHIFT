@@ -20,7 +20,7 @@ def run_allowed_command(
         raise PermissionError("Command argument list cannot be empty.")
 
     cmd = args[0]
-    if cmd not in allowed_commands:
+    if not any(cmd.startswith(allowed) for allowed in allowed_commands):
         raise PermissionError(f"Command '{cmd}' is not in allowed_commands.")
 
     try:

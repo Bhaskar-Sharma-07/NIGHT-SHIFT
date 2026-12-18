@@ -5,6 +5,19 @@ from typing import Any
 from agents.registry import get_plugin
 
 
+def _check_hard_quality_gate(rev_out: dict[str, Any]) -> tuple[bool, str]:
+    """Strict hard quality gate check."""
+    if rev_out.get("tests_passed") is not True:
+        return False, "Tests failed or tests_passed is not True."
+    qgs = str(rev_out.get("quality_gate_status", "")).upper()
+    if qgs and qgs not in {"OK", "PASS", "PASSED"}:
+        return False, f"Quality gate status '{qgs}' is invalid."
+    nsi = rev_out.get("new_security_issues")
+    if nsi is not None and int(nsi) > 0:
+        return False, f"New security issues detected: {nsi}."
+    return True, "Hard quality gate passed."
+
+
 def _evaluate_safety_gate(
     state: dict[str, Any], rev_out: dict[str, Any]
 ) -> tuple[bool, str]:
@@ -22,6 +35,21 @@ def _evaluate_safety_gate(
 
     if bool(rev_out.get("needs_human_review") or state.get("needs_human_review")):
         return False, "Verification flagged item as requiring human review."
+
+    if bool(rev_out.get("require_quality_gate") or state.get("require_quality_gate")):
+        passed_hqg, reason = _check_hard_quality_gate(rev_out)
+        if not passed_hqg:
+            return False, reason
+
+    # Even when require_quality_gate is not set, apply strict checks if keys are present / failed
+    if "tests_passed" in rev_out and rev_out.get("tests_passed") is not True:
+        return False, "Tests failed or tests_passed is not True."
+    qgs = str(rev_out.get("quality_gate_status", "")).upper()
+    if qgs and qgs not in {"OK", "PASS", "PASSED"}:
+        return False, f"Quality gate status '{qgs}' is invalid."
+    nsi = rev_out.get("new_security_issues")
+    if nsi is not None and int(nsi) > 0:
+        return False, f"New security issues detected: {nsi}."
 
     return True, "Safety gate checks passed."
 
