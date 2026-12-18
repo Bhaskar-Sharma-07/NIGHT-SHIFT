@@ -30,6 +30,12 @@ def load_plugin_class(plugin_name: str) -> Type[TaskPlugin]:
     return cls
 
 
+def get_plugin(plugin_name: str) -> TaskPlugin:
+    """Instantiate and return a single TaskPlugin by name."""
+    plugin_cls = load_plugin_class(plugin_name)
+    return plugin_cls()
+
+
 def get_enabled_plugins(config: dict) -> Dict[str, TaskPlugin]:
     """Instantiate enabled plugins based on configuration."""
     enabled_tasks = config.get("enabled_tasks", {})
